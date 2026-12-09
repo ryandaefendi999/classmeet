@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bagan E-Sport MLBB — Clasmeet SMAN 5 Tualang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-badge">MLBB</div>
+      <div>
+        <h1>CLASMEET SMAN 5 TUALANG</h1>
+        <p class="subtitle">Panel Panitia • Tersimpan Otomatis di Browser</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="mode-switch" role="group" aria-label="Mode Turnamen">
+        <button id="btnModeUmum" class="mode-btn active" data-mode="umum">Juara Umum</button>
+        <button id="btnModeAngkatan" class="mode-btn" data-mode="angkatan">Per Angkatan</button>
+      </div>
+      <button id="btnDraw" class="btn btn-primary" title="Acak ulang urutan kelas dan slot BYE">Acak Bagan</button>
+      <button id="btnEditTeams" class="btn btn-secondary">Edit Kelas</button>
+      <button id="btnCopyWA" class="btn btn-secondary">Salin Jadwal WA</button>
+      <button id="btnReset" class="btn btn-danger">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Spotlight Pertandingan Siap Main -->
+    <section class="ready-strip" id="readyStrip">
+      <div class="ready-label">
+        <span class="dot-live"></span>
+        <span>SIAP TANDING SEKARANG</span>
+      </div>
+      <div class="ready-list" id="readyList"></div>
+    </section>
+
+    <!-- Tab Navigasi -->
+    <nav class="tabs" id="stageTabs">
+      <button class="tab-btn active" data-tab="k10">Kelas 10 <span class="tab-count">7</span></button>
+      <button class="tab-btn" data-tab="k11">Kelas 11 <span class="tab-count">8</span></button>
+      <button class="tab-btn" data-tab="k12">Kelas 12 <span class="tab-count">7</span></button>
+      <button class="tab-btn tab-umum" data-tab="umum" id="tabUmumBtn">Babak Juara Umum <span class="tab-count">3</span></button>
+    </nav>
+
+    <!-- Konten Bagan -->
+    <section class="board-wrap" id="boardWrap"></section>
+  </main>
+
+  <!-- Modal Edit Nama Kelas -->
+  <div class="modal-backdrop hidden" id="editModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Edit Nama Kelas</h2>
+        <button class="modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <p class="modal-desc">Ubah nama kelas jika tidak memakai angka (misal: X.A, XI IPA 1, dll). Perubahan langsung tersimpan.</p>
+      <div class="modal-grid">
+        <div>
+          <h3>Kelas 10 (7)</h3>
+          <div id="editK10" class="edit-col"></div>
+        </div>
+        <div>
+          <h3>Kelas 11 (8)</h3>
+          <div id="editK11" class="edit-col"></div>
+        </div>
+        <div>
+          <h3>Kelas 12 (7)</h3>
+          <div id="editK12" class="edit-col"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" id="saveEditTeams">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kill Feed Toast -->
+  <div class="kill-banner hidden" id="killBanner">
+    <span class="kill-icon">&#9760;</span>
+    <span id="killText"></span>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
